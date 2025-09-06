@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کارت تبریک ویژه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1e2a38;
+  --gold: #d4af37;
+  --white: #ffffff;
+  --shadow: rgba(0,0,0,.15);
+}
+body {
+  margin:0;
+  font-family:"Vazirmatn", sans-serif;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background: linear-gradient(135deg, #e0f0f8, #fdfdfd, #f0f4f8);
+  overflow:hidden;
+}
+.card-container {
+  perspective:1500px;
+  width:90vw;
+  max-width:900px;
+  height:500px;
+  position:relative;
+}
+.card-closed, .card-open {
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  backface-visibility:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 20px 50px rgba(0,0,0,0.15);
+  transition: transform 1s ease;
+}
+.card-closed {
+  background: linear-gradient(135deg, #fdfdfd, #e0e7f0);
+  z-index:2;
+  flex-direction:column;
+  font-size:22px;
+  font-weight:800;
+}
+.card-closed button {
+  margin-top:20px;
+  padding:10px 20px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  background: linear-gradient(90deg, #d4af37, #fffacd);
+  cursor:pointer;
+}
+.card-open {
+  background: linear-gradient(135deg, #fdfdfd, #f0f4f8);
+  flex-direction: row;
+  padding:30px;
+  color:#333;
+  transform: rotateY(90deg);
+  gap:20px;
+  z-index:1;
+}
+.text-column { flex:1; }
+.image-column { flex:1; }
+.card-open h2 { margin:0 0 16px 0; font-size:22px; font-weight:800; color: var(--navy);}
+.card-open p { margin:0 0 12px 0; line-height:1.8; }
+.sig {
+  margin-top:16px;
+  font-weight:700;
+  font-size:18px;
+  background: linear-gradient(90deg, #d4af37, #fffacd, #d4af37);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: shine 3s linear infinite;
+}
+@keyframes shine {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+.mihrab {
+  width:100%;
+  height:100%;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+.mihrab img { width:100%; height:100%; object-fit:cover; border-radius:15px; }
+
+/* کبوترها */
+.dove {
+  position:fixed;
+  width:40px;
+  height:40px;
+  background: url('https://www.dropbox.com/scl/fi/p1mjp9fbu84lb011r30gz/White_Dove_PNG_Clipart-70.png?rlkey=cpaqa3xtmzeileq5xdrc5jyig&dl=1') no-repeat center/contain;
+  opacity:0;
+  pointer-events:none;
+  z-index:9999;
+}
+
+/* ریسپانسیو موبایل */
+@media(max-width:480px){
+  .card-container{height:400px;}
+  .card-open{flex-direction:column;}
+  .text-column{width:100%;}
+  .image-column{width:100%;height:200px;margin-top:15px;}
+  .card-open h2{font-size:20px;}
+  .card-open p, .sig{font-size:16px;}
+  .dove{width:30px;height:30px;}
+}
+</style>
+</head>
+<body>
+
+<div class="card-container" id="cardContainer">
+  <div class="card-closed" id="cardClosed">
+    <div>کارت تبریک</div>
+    <button id="openBtn">باز کن کارت</button>
+  </div>
+  <div class="card-open" id="cardOpen">
+    <div class="text-column">
+      <h2>آقای روح‌الله قلعه‌خندانی عزیز</h2>
+      <p>میلاد پرخیر و برکتتون رو از صمیم قلب تبریک می‌گم 🌟</p>
+      <p>روزی که به دنیا اومدید، بهونه‌ای شد برای شادی و روشن شدن دل خیلی از آدم‌ها. امروز هم بودن شما برای ما مثل نوریه که مسیرمون رو روشن‌تر می‌کنه.</p>
+      <p>محبت و دلسوزی‌هاتون همیشه برامون آرامش و تکیه‌گاه مطمئن بوده.</p>
+      <p>محبت‌های شما همیشه زندگی ما رو شیرین‌تر کرده؛ و همین مهربونی‌هاست که امروز برام یکی از قشنگ‌ترین روزای ساله.</p>
+      <p>و با افتخار دعوت می‌کنم که زائر حرم مطهر امام رضا (ع) باشید و هر قدمتون پر از برکت و نورانی باشه ✨</p>
+      <p class="sig">با ارادت و محبت قلبی 🌟</p>
+    </div>
+    <div class="image-column">
+      <div class="mihrab">
+        <img src="https://i.postimg.cc/Z5pqz121/5148262.jpg" alt="حرم امام رضا (ع)">
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// کبوترها
+function createDove(){
+  const dove = document.createElement('div');
+  dove.className='dove';
+  document.body.appendChild(dove);
+  const startX = window.innerWidth/2;
+  const startY = window.innerHeight/2;
+  dove.style.left=startX+'px';
+  dove.style.top=startY+'px';
+  dove.style.opacity=1;
+  const angle = Math.random()*2*Math.PI;
+  const distance = 500 + Math.random()*300;
+  const duration = 4000 + Math.random()*2000;
+  const endX = startX + Math.cos(angle)*distance;
+  const endY = startY + Math.sin(angle)*distance;
+  dove.animate([
+    {transform:`translate(0px,0px)`, opacity:1},
+    {transform:`translate(${endX-startX}px, ${endY-startY}px)`, opacity:0}
+  ], {duration:duration, easing:'ease-out', fill:'forwards'});
+  setTimeout(()=>{dove.remove();},duration);
+}
+
+// باز شدن کارت
+const openBtn = document.getElementById('openBtn');
+const cardClosed = document.getElementById('cardClosed');
+const cardOpen = document.getElementById('cardOpen');
+
+openBtn.addEventListener('click', ()=>{
+  // پرواز کبوترها
+  for(let i=0;i<40;i++){
+    setTimeout(createDove,i*100);
+  }
+  // باز شدن کارت
+  cardClosed.style.transform='rotateY(90deg)';
+  setTimeout(()=>{ 
+    cardClosed.style.display='none'; 
+    cardOpen.style.transform='rotateY(0deg)'; 
+  },1000);
+
+  // پلی کردن آهنگ
+  const audio = new Audio('https://www.dropbox.com/s/m4tg2vct7x7fj206fai1r/Mohammad-Ali-Karimkhani-Ghetei-Az-Behesht-online-audio-converter.com.mp3?dl=1'); 
+  audio.play().catch(e=>console.log('Sound blocked by browser. User interaction needed.'));
+});
+</script>
+
+</body>
+</html>
